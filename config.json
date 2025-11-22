@@ -1,8 +1,8 @@
 {
-    "address":"0.0.0.0",
-    "port":8000,
-    "metricsPort":8001,
-    "configDirname":"lwnsimulator",
-    "autoStart": false,
-    "verbose": false
+  "address": "0.0.0.0",
+  "port": 7892,
+  "metricsPort": 7893,
+  "configDirname": "lwnsimulator",
+  "autoStart": true,
+  "verbose": false
 }
