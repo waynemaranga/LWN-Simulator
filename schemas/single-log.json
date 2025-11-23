@@ -1,0 +1,49 @@
+{
+    "deduplicationId": "151ffdc8-efa4-46ac-abf9-0e166d3a857c",
+    "time": "2025-11-22T21:56:59.330+00:00",
+    "deviceInfo": {
+        "tenantId": "d50cd159-ab96-4663-bdd7-0bea60b4f4ad",
+        "tenantName": "test-tenant-1",
+        "applicationId": "e59358b5-21bf-4d13-8159-84132472c89a",
+        "applicationName": "test-arab-app",
+        "deviceProfileId": "2bca73af-263c-475d-958a-c5e5e772ceed",
+        "deviceProfileName": "test-with-arab-youtuber",
+        "deviceName": "device-1",
+        "devEui": "21c4a622e713c02d",
+        "deviceClassEnabled": "CLASS_A",
+        "tags": {}
+    },
+    "devAddr": "01233a6e",
+    "adr": false,
+    "dr": 0,
+    "fCnt": 1,
+    "fPort": 1,
+    "confirmed": true,
+    "data": "UHJvZ3JhbW1pbmcgd2l0aCBjb2ZmZWU=",
+    "rxInfo": [
+        {
+            "gatewayId": "2106ece5872bc9be",
+            "uplinkId": 29945,
+            "gwTime": "2025-11-22T21:56:59+00:00",
+            "nsTime": "2025-11-22T21:56:59.331637515+00:00",
+            "timeSinceGpsEpoch": "1447883837.330s",
+            "rssi": -60,
+            "snr": 7,
+            "channel": 6,
+            "location": {},
+            "context": "aSIxqw==",
+            "crcStatus": "CRC_OK"
+        }
+    ],
+    "txInfo": {
+        "frequency": 867700000,
+        "modulation": {
+            "lora": {
+                "bandwidth": 125000,
+                "spreadingFactor": 12,
+                "codeRate": "CR_4_5"
+            }
+        }
+    },
+    "regionConfigId": "eu868"
+}
