@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "tooltitude.pb.importsCheckEnabled": false,
+    "tooltitude.pb.refsCheckEnabled": false
+  },
+  "extensions": {
+    "recommendations": [
+      "golang.go",
+      "ms-azuretools.vscode-docker",
+      "tooltitudeteam.tooltitude-pb",
+      "charliermarsh.ruff"
+    ]
+  }
+}

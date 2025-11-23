@@ -1,0 +1,127 @@
+// lorawan.proto
+syntax = "proto3";
+
+package lorawan;
+
+import "google/protobuf/timestamp.proto";
+
+service LoRaWANService {
+  // Store a single uplink message
+  rpc StoreUplinkMessage(UplinkMessage) returns (StoreResponse);
+  
+  // Stream multiple uplink messages
+  rpc StreamUplinkMessages(stream UplinkMessage) returns (StreamResponse);
+  
+  // Get device messages
+  rpc GetDeviceMessages(DeviceQuery) returns (DeviceMessagesResponse);
+  
+  // Get device statistics
+  rpc GetDeviceStatistics(DeviceQuery) returns (DeviceStatistics);
+}
+
+message DeviceInfo {
+  string tenant_id = 1;
+  string tenant_name = 2;
+  string application_id = 3;
+  string application_name = 4;
+  string device_profile_id = 5;
+  string device_profile_name = 6;
+  string device_name = 7;
+  string dev_eui = 8;
+  string device_class_enabled = 9;
+  map<string, string> tags = 10;
+}
+
+message Location {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+}
+
+message RxInfo {
+  string gateway_id = 1;
+  int32 uplink_id = 2;
+  google.protobuf.Timestamp gw_time = 3;
+  google.protobuf.Timestamp ns_time = 4;
+  string time_since_gps_epoch = 5;
+  int32 rssi = 6;
+  double snr = 7;
+  int32 channel = 8;
+  Location location = 9;
+  string context = 10;
+  string crc_status = 11;
+}
+
+message LoRaModulation {
+  int32 bandwidth = 1;
+  int32 spreading_factor = 2;
+  string code_rate = 3;
+}
+
+message TxInfo {
+  int64 frequency = 1;
+  LoRaModulation lora = 2;
+}
+
+message UplinkMessage {
+  string deduplication_id = 1;
+  google.protobuf.Timestamp time = 2;
+  DeviceInfo device_info = 3;
+  string dev_addr = 4;
+  bool adr = 5;
+  int32 dr = 6;
+  int32 f_cnt = 7;
+  int32 f_port = 8;
+  bool confirmed = 9;
+  bytes data = 10;  // Raw bytes or base64
+  repeated RxInfo rx_info = 11;
+  TxInfo tx_info = 12;
+  string region_config_id = 13;
+}
+
+message StoreResponse {
+  bool success = 1;
+  int64 uplink_id = 2;
+  string message = 3;
+}
+
+message StreamResponse {
+  int32 messages_stored = 1;
+  int32 messages_failed = 2;
+  repeated string errors = 3;
+}
+
+message DeviceQuery {
+  string dev_eui = 1;
+  int32 limit = 2;
+  google.protobuf.Timestamp start_time = 3;
+  google.protobuf.Timestamp end_time = 4;
+}
+
+message MessageRecord {
+  int64 id = 1;
+  google.protobuf.Timestamp time = 2;
+  string dev_addr = 3;
+  int32 f_cnt = 4;
+  int32 f_port = 5;
+  bytes data = 6;
+  double avg_rssi = 7;
+  double avg_snr = 8;
+}
+
+message DeviceMessagesResponse {
+  string dev_eui = 1;
+  repeated MessageRecord messages = 2;
+}
+
+message DeviceStatistics {
+  string dev_eui = 1;
+  string device_name = 2;
+  string tenant_name = 3;
+  string application_name = 4;
+  int64 total_messages = 5;
+  google.protobuf.Timestamp last_seen = 6;
+  double avg_rssi = 7;
+  double avg_snr = 8;
+  int32 gateway_count = 9;
+}

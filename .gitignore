@@ -3,3 +3,6 @@ bin
 .fleet
 lwnsimulator
 webserver/statik/statik.go
+
+.env*
+!.env.example
